@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CareGaze | Senior Communication</title>
+
+    <style>
+        /* =================================
+        1. GLOBAL STYLING
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: #F4F6F7;
+            --navy: #17394A;
+            --blue: #1377B5;
+            --yellow: #F2B544;
+            --green: #36835A;
+            --red: #AF2436;
+            --white: #FFFFFF;
+            --grey: #586D79;
+            --border: #DCE4E8;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        button:focus-visible {
+            outline: 4px solid var(--navy);
+            outline-offset: 3px;
+        }
+
+        /* =================================
+        2. HEADER
+        ================================= */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 5%;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: var(--grey);
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        .status {
+            background: #E2F0E9;
+            color: #1D6040;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .status.error {
+            background: #F8E1E3;
+            color: #84202E;
+        }
+
+        /* =================================
+        3. MAIN CONTAINER
+        ================================= */
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 25px 40px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .welcome p {
+            color: var(--grey);
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        /* =================================
+        4. FOUR QUADRANTS
+        ================================= */
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .quadrant {
+            min-height: 225px;
+            border: 5px solid transparent;
+            border-radius: 20px;
+            padding: 25px 15px;
+            cursor: pointer;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 13px;
+
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .quadrant:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px #00000020;
+        }
+
+        .quadrant.selected {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px white;
+        }
+
+        .quadrant .icon {
+            font-size: 55px;
+        }
+
+        .quadrant h2 {
+            font-size: clamp(20px, 3vw, 27px);
+            font-weight: 900;
+        }
+
+        .quadrant p {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .water {
+            background: var(--blue);
+            color: white;
+        }
+
+        .pain {
+            background: var(--yellow);
+            color: #332000;
+        }
+
+        .comfort {
+            background: var(--green);
+            color: white;
+        }
+
+        .emergency {
+            background: var(--red);
+            color: white;
+        }
+
+        /* =================================
+        5. REQUEST SECTION
+        ================================= */
+
+        .request-section {
+            display: none;
+            margin-top: 25px;
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid var(--border);
+            animation: appear 0.3s ease;
+        }
+
+        .request-section.show {
+            display: block;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .request-section h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .request-section > p {
+            color: var(--grey);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* =================================
+        6. REQUEST OPTIONS
+        ================================= */
+
+        .request-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .option {
+            padding: 18px;
+            background: #F4F6F7;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--navy);
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            background: #E6EEF2;
+        }
+
+        .option.selected {
+            border-color: var(--blue);
+            background: #E2F0F8;
+        }
+
+        /* =================================
+        7. SENTENCE PREVIEW
+        ================================= */
+
+        .preview {
+            display: none;
+            margin-top: 22px;
+            padding: 22px;
+            background: #F4F6F7;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+        }
+
+        .preview.show {
+            display: block;
+        }
+
+        .preview-label {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            color: var(--grey);
+            margin-bottom: 12px;
+        }
+
+        .preview-sentence {
+            font-size: 22px;
+            line-height: 1.5;
+            font-weight: bold;
+            color: var(--navy);
+        }
+
+        /* =================================
+        8. BUTTONS
+        ================================= */
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .action-btn {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-btn:hover:not(:disabled) {
+            filter: brightness(0.92);
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .confirm-btn {
+            background: var(--navy);
+            color: white;
+        }
+
+        .back-btn {
+            background: #E6ECEF;
+            color: var(--navy);
+        }
+
+        .reset-btn {
+            background: white;
+            border: 1px solid #BCCBD2;
+            color: var(--navy);
+        }
+
+        /* =================================
+        9. TEXT TO SPEECH CONTROLS
+        ================================= */
+
+        .speech-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .speech-btn {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .speak-btn {
+            background: var(--blue);
+            color: white;
+        }
+
+        .stop-btn {
+            background: #E6ECEF;
+            color: var(--navy);
+        }
+
+        .speech-btn:hover {
+            filter: brightness(0.92);
+        }
+
+        /* =================================
+        10. FEEDBACK MESSAGE
+        ================================= */
+
+        .feedback {
+            display: none;
+            margin-top: 18px;
+            padding: 18px;
+            background: #E2F0E9;
+            color: #1D6040;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.urgent {
+            background: #F8E1E3;
+            color: #84202E;
+        }
+
+        .feedback.error {
+            background: #F8E1E3;
+            color: #84202E;
+        }
+
+        /* =================================
+        11. FOOTER
+        ================================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--grey);
+            font-size: 13px;
+        }
+
+        /* =================================
+        12. MOBILE RESPONSIVENESS
+        ================================= */
+
+        @media (max-width: 600px) {
+
+            header {
+                padding: 18px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .status {
+                font-size: 11px;
+                padding: 8px;
+                max-width: 145px;
+            }
+
+            .container {
+                margin-top: 25px;
+                padding: 0 15px 30px;
+            }
+
+            .dashboard {
+                gap: 10px;
+            }
+
+            .quadrant {
+                min-height: 170px;
+                padding: 15px 8px;
+            }
+
+            .quadrant .icon {
+                font-size: 40px;
+            }
+
+            .quadrant h2 {
+                font-size: 18px;
+            }
+
+            .quadrant p {
+                font-size: 12px;
+            }
+
+            .request-options {
+                grid-template-columns: 1fr;
+            }
+
+            .request-section {
+                padding: 18px;
+            }
+
+            .preview-sentence {
+                font-size: 19px;
+            }
+
+            .action-btn,
+            .speech-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =================================
+         HEADER
+    ================================= -->
+
+    <header>
+        <div>
+            <div class="logo">
+                ✳ Care<span>Gaze</span>
+            </div>
+            <div class="logo-subtitle">
+                ASSISTIVE COMMUNICATION
+            </div>
+        </div>
+
+        <div class="status" id="status" role="status">
+            ● Ready to assist
+        </div>
+    </header>
+
+    <!-- =================================
+         MAIN DASHBOARD
+    ================================= -->
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>How can we help you?</h1>
+            <p>
+                Select a box below to let us know
+                what you need.
+            </p>
+        </section>
+
+        <!-- FOUR COLOURED QUADRANTS -->
+
+        <section class="dashboard" id="dashboard">
+
+            <button
+                class="quadrant water"
+                data-category="water"
+                onclick="openCategory('water', this)">
+                <div class="icon">💧</div>
+                <h2>Water / Food</h2>
+                <p>I am thirsty or hungry</p>
+            </button>
+
+            <button
+                class="quadrant pain"
+                data-category="pain"
+                onclick="openCategory('pain', this)">
+                <div class="icon">❤️</div>
+                <h2>Pain / Medicine</h2>
+                <p>I am feeling unwell</p>
+            </button>
+
+            <button
+                class="quadrant comfort"
+                data-category="comfort"
+                onclick="openCategory('comfort', this)">
+                <div class="icon">🛏️</div>
+                <h2>Toilet / Comfort</h2>
+                <p>I need some assistance</p>
+            </button>
+
+            <button
+                class="quadrant emergency"
+                data-category="emergency"
+                onclick="openCategory('emergency', this)">
+                <div class="icon">🚨</div>
+                <h2>Emergency</h2>
+                <p>I need urgent help</p>
+            </button>
+
+        </section>
+
+        <!-- =================================
+             REQUEST SELECTION
+        ================================= -->
+
+        <section class="request-section" id="requestSection">
+
+            <h2 id="requestTitle">What do you need?</h2>
+            <p id="requestDescription">Please select an option.</p>
+
+            <!-- REQUEST OPTIONS -->
+            <div class="request-options" id="options"></div>
+
+            <!-- SENTENCE PREVIEW -->
+            <div class="preview" id="preview">
+                <div class="preview-label">YOUR REQUEST</div>
+                <div class="preview-sentence" id="sentence" aria-live="polite"></div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="buttons">
+                <button class="action-btn back-btn" onclick="goBack()">
+                    ← Back
+                </button>
+
+                <button
+                    class="action-btn confirm-btn"
+                    id="confirmButton"
+                    onclick="confirmRequest()"
+                    disabled>
+                    ✓ Confirm Request
+                </button>
+
+                <button class="action-btn reset-btn" onclick="resetApp()">
+                    ↺ Start Again
+                </button>
+            </div>
+
+            <!-- TEXT TO SPEECH -->
+            <div class="speech-controls">
+                <button class="speech-btn speak-btn" onclick="speakRequest()">
+                    🔊 Speak Request
+                </button>
+
+                <button class="speech-btn stop-btn" onclick="stopSpeaking()">
+                    ⏹ Stop Voice
+                </button>
+            </div>
+
+            <!-- FEEDBACK -->
+            <div
+                class="feedback"
+                id="feedback"
+                role="status"
+                aria-live="polite">
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        CareGaze © 2026 | Making communication easier.
+    </footer>
+
+    <!-- =================================
+         JAVASCRIPT
+    ================================= -->
+
+    <script>
+
+        /* =================================
+        1. REQUEST DATABASE
+        ================================= */
+
+        const requestData = {
+            water: {
+                title: "Water / Food",
+                description: "What would you like?",
+                options: [
+                    {
+                        label: "💧 I want water",
+                        sentence: "I am thirsty. Could someone please bring me a glass of water?"
+                    },
+                    {
+                        label: "🥛 I want a drink",
+                        sentence: "I would like something to drink, please."
+                    },
+                    {
+                        label: "🍚 I am hungry",
+                        sentence: "I am hungry. Could someone please bring me some food?"
+                    },
+                    {
+                        label: "🤢 I feel nauseous",
+                        sentence: "I am feeling nauseous. Could someone please check on me?"
+                    }
+                ]
+            },
+
+            pain: {
+                title: "Pain / Medicine",
+                description: "What are you experiencing?",
+                options: [
+                    {
+                        label: "❤️ I am in pain",
+                        sentence: "I am experiencing pain. Could someone please come and check on me?"
+                    },
+                    {
+                        label: "💊 I need my medicine",
+                        sentence: "I need assistance with my medication, please."
+                    },
+                    {
+                        label: "🤕 I feel dizzy",
+                        sentence: "I am feeling dizzy. Could someone please assist me?"
+                    },
+                    {
+                        label: "🤒 I feel unwell",
+                        sentence: "I am feeling unwell. Could someone please check on me?"
+                    }
+                ]
+            },
+
+            comfort: {
+                title: "Toilet / Comfort",
+                description: "What assistance do you need?",
+                options: [
+                    {
+                        label: "🚽 I need the toilet",
+                        sentence: "I need help going to the toilet, please."
+                    },
+                    {
+                        label: "🛏️ Adjust my bed",
+                        sentence: "Could someone please help me adjust my bed?"
+                    },
+                    {
+                        label: "🧍 I need to change position",
+                        sentence: "I would like to change my sitting or lying position."
+                    },
+                    {
+                        label: "🧣 I feel uncomfortable",
+                        sentence: "I am feeling uncomfortable. Could someone please assist me?"
+                    }
+                ]
+            },
+
+            emergency: {
+                title: "Emergency",
+                description: "Please select the type of urgent assistance you need.",
+                options: [
+                    {
+                        label: "🆘 I need immediate help",
+                        sentence: "I need urgent medical assistance. Please come immediately."
+                    },
+                    {
+                        label: "💔 I have chest pain",
+                        sentence: "I am experiencing chest pain. Please seek emergency medical assistance immediately."
+                    },
+                    {
+                        label: "🫁 I have difficulty breathing",
+                        sentence: "I am having difficulty breathing. Please seek emergency medical assistance immediately."
+                    },
+                    {
+                        label: "🚨 Something is wrong",
+                        sentence: "Something is seriously wrong. Please come and help me immediately."
+                    }
+                ]
+            }
+        };
+
+        /* =================================
+        2. APPLICATION STATE
+        ================================= */
+
+        let currentCategory = null;
+        let selectedOption = null;
+        let isSending = false;
+
+        /* =================================
+        3. STATUS MANAGEMENT
+        ================================= */
+
+        function updateStatus(message, isError = false) {
+            const status = document.getElementById("status");
+            status.textContent = message;
+            status.classList.toggle("error", isError);
+        }
+
+        /* =================================
+        4. OPEN CATEGORY
+        ================================= */
+
+        function openCategory(category, element) {
+            stopSpeaking();
+
+            currentCategory = category;
+            selectedOption = null;
+
+            // Highlight selected quadrant
+            document.querySelectorAll(".quadrant").forEach(card => {
+                card.classList.remove("selected");
+            });
+            element.classList.add("selected");
+
+            // Show request section
+            const section = document.getElementById("requestSection");
+            section.classList.add("show");
+
+            // Update title and description
+            document.getElementById("requestTitle").textContent = requestData[category].title;
+            document.getElementById("requestDescription").textContent = requestData[category].description;
+
+            // Generate request options
+            const optionsContainer = document.getElementById("options");
+            optionsContainer.innerHTML = "";
+
+            requestData[category].options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.className = "option";
+                button.textContent = option.label;
+                button.type = "button";
+                button.onclick = function() {
+                    selectOption(index, button);
+                };
+                optionsContainer.appendChild(button);
+            });
+
+            // Reset previous preview
+            document.getElementById("preview").classList.remove("show");
+            document.getElementById("sentence").textContent = "";
+
+            // Reset feedback
+            clearFeedback();
+            setConfirmEnabled(false);
+            updateStatus("● Selecting request");
+
+            // Scroll to request section
+            section.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+        }
+
+        /* =================================
+        5. SELECT REQUEST
+        ================================= */
+
+        function selectOption(index, element) {
+            stopSpeaking();
+            selectedOption = index;
+
+            // Highlight selected option
+            document.querySelectorAll(".option").forEach(button => {
+                button.classList.remove("selected");
+            });
+            element.classList.add("selected");
+
+            // Generate sentence
+            const sentence = requestData[currentCategory].options[index].sentence;
+            document.getElementById("sentence").textContent = sentence;
+
+            // Show preview
+            document.getElementById("preview").classList.add("show");
+
+            // Clear previous feedback
+            clearFeedback();
+
+            // Enable confirmation
+            setConfirmEnabled(true);
+        }
+
+        /* =================================
+        6. ENABLE CONFIRM BUTTON
+        ================================= */
+
+        function setConfirmEnabled(enabled) {
+            const button = document.getElementById("confirmButton");
+            button.disabled = !enabled || isSending;
+        }
+
+        /* =================================
+        7. TEXT TO SPEECH
+        ================================= */
+
+        function speakRequest() {
+            const sentenceElement = document.getElementById("sentence");
+            const message = sentenceElement.textContent.trim();
+
+            if (!message) {
+                alert("Please select a request first.");
+                return;
+            }
+
+            if (!("speechSynthesis" in window)) {
+                alert("Text-to-speech is not supported by this browser.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            const speech = new SpeechSynthesisUtterance(message);
+            const voices = window.speechSynthesis.getVoices();
+
+            // Prefer smoother female voices available on Windows/Chrome/Edge
+            const preferredVoice = voices.find(v =>
+                /Aria|Jenny|Zira|Samantha|Google UK English Female|Google US English/i.test(v.name)
+            );
+
+            if (preferredVoice) {
+                speech.voice = preferredVoice;
+            }
+
+            speech.rate = 0.82;   // Slower, calmer pace
+            speech.pitch = 0.5;  // Slightly deeper/warmer tone
+            speech.volume = 1;
+
+            speech.onerror = function(event) {
+                console.error("Speech error:", event.error);
+            };
+
+            window.speechSynthesis.speak(speech);
+        }
+
+        /* =================================
+        8. STOP TEXT TO SPEECH
+        ================================= */
+
+        function stopSpeaking() {
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        /* =================================
+        9. CLEAR FEEDBACK
+        ================================= */
+
+        function clearFeedback() {
+            const feedback = document.getElementById("feedback");
+            feedback.classList.remove("show", "urgent", "error");
+            feedback.textContent = "";
+        }
+
+        /* =================================
+        10. SEND TELEGRAM NOTIFICATION
+        ================================= */
+
+        const TELEGRAM_BOT_TOKEN = "9201467026:AAEyD9FuIr63C38cPkFTvFrEl2QDuPzR_N8";
+        const TELEGRAM_CHAT_ID = "1617744986";
+
+        async function sendTelegramNotification(category, message) {
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+            const header = category === "emergency"
+                ? "🚨 EMERGENCY ALERT"
+                : "📢 Patient Request";
+
+            const text = `${header}\nCategory: ${category.toUpperCase()}\nMessage: ${message}`;
+
+            const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: text
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.ok) {
+                throw new Error(
+                    result.description || "Unable to send Telegram notification."
+                );
+            }
+
+            return result;
+        }
+
+        /* =================================
+        11. CONFIRM REQUEST
+        ================================= */
+
+        async function confirmRequest() {
+            if (
+                selectedOption === null ||
+                currentCategory === null ||
+                isSending
+            ) {
+                return;
+            }
+
+            // Extra confirmation for emergencies
+            if (currentCategory === "emergency") {
+                const confirmed = window.confirm(
+                    "🚨 EMERGENCY REQUEST\n\n" +
+                    "You have selected an emergency request.\n\n" +
+                    "Do you want to send this notification to your caregiver?"
+                );
+
+                if (!confirmed) {
+                    return;
+                }
+            }
+
+            const message = requestData[currentCategory].options[selectedOption].sentence;
+            const feedback = document.getElementById("feedback");
+
+            isSending = true;
+            setConfirmEnabled(false);
+
+            feedback.classList.add("show");
+            feedback.classList.remove("urgent", "error");
+            feedback.textContent = "⏳ Sending your request to your caregiver...";
+            updateStatus("● Sending request");
+
+            // Voice out the request automatically
+            speakRequest();
+
+            try {
+                await sendTelegramNotification(currentCategory, message);
+
+                if (currentCategory === "emergency") {
+                    feedback.classList.add("urgent");
+                    feedback.textContent =
+                        "🚨 Emergency request sent to your caregiver! Please wait for assistance.";
+                    updateStatus("⚠ Emergency notification sent");
+                } else {
+                    feedback.textContent =
+                        "✓ Your request has been successfully sent to your caregiver!";
+                    updateStatus("✓ Request sent successfully");
+                }
+
+            } catch (error) {
+                console.error("CareGaze notification error:", error);
+
+                feedback.classList.add("error");
+                feedback.textContent =
+                    "❌ Unable to send your request. Please check your connection and try again or contact your caregiver directly.";
+                updateStatus("● Notification failed", true);
+
+            } finally {
+                isSending = false;
+                setConfirmEnabled(selectedOption !== null);
+            }
+        }
+
+        /* =================================
+        12. GO BACK
+        ================================= */
+
+        function goBack() {
+            if (isSending) return;
+            stopSpeaking();
+
+            document.getElementById("requestSection").classList.remove("show");
+            document.querySelectorAll(".quadrant").forEach(card => {
+                card.classList.remove("selected");
+            });
+
+            currentCategory = null;
+            selectedOption = null;
+
+            document.getElementById("sentence").textContent = "";
+            document.getElementById("preview").classList.remove("show");
+
+            clearFeedback();
+            setConfirmEnabled(false);
+            updateStatus("● Ready to assist");
+        }
+
+        /* =================================
+        13. RESET APPLICATION
+        ================================= */
+
+        function resetApp() {
+            if (isSending) return;
+            stopSpeaking();
+
+            currentCategory = null;
+            selectedOption = null;
+
+            document.getElementById("requestSection").classList.remove("show");
+            document.querySelectorAll(".quadrant").forEach(card => {
+                card.classList.remove("selected");
+            });
+
+            document.getElementById("sentence").textContent = "";
+            document.getElementById("preview").classList.remove("show");
+
+            clearFeedback();
+            setConfirmEnabled(false);
+            updateStatus("● Ready to assist");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+        /* =================================
+        14. INITIALIZATION
+        ================================= */
+
+        document.addEventListener("DOMContentLoaded", function() {
+            console.log("CareGaze application loaded successfully.");
+            console.log("Text-to-Speech: Browser API");
+            console.log("Telegram integration: Direct Telegram Bot API");
+            updateStatus("● Ready to assist");
+        });
+
+    </script>
+
+</body>
+
+</html>
