@@ -48,7 +48,7 @@ PORT=3000
 
 > **How to get your Telegram credentials (if setting up a new bot):**
 > 1. Message **@BotFather** on Telegram with `/newbot` and follow the prompts to get your `TELEGRAM_BOT_TOKEN`.
-> 2. Start a chat with your new bot (or add it to a family group chat) and send a message.
+> 2. Start a chat with the bot (Resonance) and send a message.
 > 3. Open `https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates` in your browser and copy the `"chat":{"id":...}` number as your `TELEGRAM_CHAT_ID`.
 > *(If you are a teammate, ask the project owner for the existing `.env` values.)*
 
